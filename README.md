@@ -30,10 +30,10 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 
 選べる表（タスク一覧・工程一覧・メール一覧・スレッド一覧など）の、どの表でも同じ見た目と動きの決まり。表ごとの中身（集め方・段・列・ボタン・送る文・受けたあと）と、表を出す手順はスキル cl-inlinetable に従う。共通の決まりを変えるときは、部品とこの README を直す（「部品の直し方」）。
 
-今の版：`inlinetable/it_v261129c.js`
+今の版：`inlinetable/it_v261129d.js`
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261129c.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261129d.js"></script>
 ```
 
 ## 1. 字と色
@@ -109,7 +109,7 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 
 ## 11. 設定の項目（`IT` に渡すもの）
 
-- `f`：行の配列の各要素の名前（例 `['no','t','p','w','m']`）。`no` がなければ 1 から振る。
+- `f`：行の配列の各要素の名前（例 `['no','t','p','w','m']`）。`no` がなければ 1 から振る。`st`・`st0`・`sel`・`tg`・`i`・`sec` は部品が行の状態（仕分け・初めの仕分け・チェック・申し送りの札・行の番号・段）に使うので、`f` に入れない（入れると、表の代わりに注意を出して止まる。it_v261129d.js から。それより前の版では「送る」が例外で止まり、画面には `Script error.` とだけ出た）。`prep`・`grp`・`lock` から `r.st` を読み書きするのは仕分けの状態のこと。
 - `secs`：段の並び `{id, name, go, keep, col, rows}`。`go:true` で「着手可」、`keep:true` で空でも出す。`rows` を持たず、下の `rows` と `grp` で段を決めてもよい。
 - `rows`・`grp(r)`：段を行の状態から決める表（スレッド一覧）で使う。`grp` は段の id を返す。
 - `cols`：列の並び `{a, h, v, sort}`。`a` は grid の区画の名前（`c`＝チェック、`s`＝仕分けのボタンは部品が作る）、`h` は見出し（文字か、最初の段を受けて返す関数）、`v(r, 段)` は中身の HTML、`sort(r)` は並べ替えの値（あれば見出しが押せる）。
