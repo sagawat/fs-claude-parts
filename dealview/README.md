@@ -1,12 +1,12 @@
 # dealview：freee の取引の表
 
-ファームサイドの freee 会計の取引を、freee の取引一覧の画面に似せた表でチャットに出す部品。登録・変更の前の確認の表、登録・変更のあとの一覧、書き方を聞くときの過去の取引に使う（どの場面で何を出すかはスキル c03-deal-view に従う）。
+ファームサイドの freee 会計の取引を、freee の取引一覧の画面に似せた表でチャットに出す部品。登録・変更の前の確認の表、登録・変更のあとの一覧、書き方を聞くときの過去の取引に使う（どの場面で何を出すかはスキル c03-book-deal-view に従う）。
 
-今の版：`dealview/dv_v261126a.js`
+今の版：`dealview/dv_v261130a.js`
 
 ```html
 <div id="dv"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/dealview/dv_v261126a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/dealview/dv_v261130a.js"></script>
 <script>
 (function g(){if(typeof DV!=='function')return setTimeout(g,100);DV({mode:'after',deals:[...],transfers:[...]})})();
 </script>
@@ -54,7 +54,7 @@
 
 ## 3. 色
 
-ライトは freee の画面から写した値（c03-deal-view の 2. の手順で読んだもの）。ダークは同じ色合いの暗い版。表示先の字の色（`--text-primary`）の明るさを見て、ダークの色に切り替える（itinerary と同じ見分け方）。表の地は、ライトは白、ダークは透明（チャットの地のまま）で細い枠線を付ける。
+ライトは freee の画面から写した値（c03-book-deal-view の 2. の手順で読んだもの）。ダークは同じ色合いの暗い版。表示先の字の色（`--text-primary`）の明るさを見て、ダークの色に切り替える（itinerary と同じ見分け方）。表の地は、ライトは白、ダークは透明（チャットの地のまま）で細い枠線を付ける。
 
 | 要素 | ライト（文字／地） | ダーク（文字／地） |
 |---|---|---|
@@ -65,13 +65,13 @@
 | メモタグのチップ | #825A0F／#FFF0D2 | #F2D296／#3E3012 |
 | 共通のチップ | #6E6B6B／#EEEEEE | #BDBABA／#333333 |
 | 本文 | #323232 | #E6E6E6 |
-| 補足（日付・税区分・口座・印） | #6E6B6B | #A6A3A3 |
+| 補足（日付・税区分・備考・口座・印） | #6E6B6B | #A6A3A3 |
 | 区切りの線 | #E6E6E6 | #3A3A3A |
 | 打ち消した旧の値 | #9A9797 | #7A7777 |
 
 ## 4. 部品の直し方
 
 - inlinetable と同じ（トップの README の 12.）：今の版を元に直し、新しい版の名前（`dv_vYYMMDDa.js`。同じ日の2版目は b、c…）で dealview/ に上げる。同じ名前で上げ直さない。古い版は消さない。
-- 上げたら、この README の「今の版」と読み込みの1行、スキル c03-deal-view の読み込みの1行を新しい版に直す。
-- 色を変えるときは、Chrome で freee の取引一覧を開いて getComputedStyle で読んでから直す（c03-deal-view の 2.）。ダークの色は、明るい画面・暗い画面の両方で見て決める。
+- 上げたら、この README の「今の版」と読み込みの1行、スキル c03-book-deal-view の読み込みの1行を新しい版に直す。
+- 色を変えるときは、Chrome で freee の取引一覧を開いて getComputedStyle で読んでから直す（c03-book-deal-view の 2.）。ダークの色は、明るい画面・暗い画面の両方で見て決める。
 - 列の幅や積み方を変えたら、チャット（広い画面）とスマホで崩れないかを確かめる。
