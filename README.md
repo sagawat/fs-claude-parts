@@ -10,6 +10,7 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 | itinerary/ | 出張計画の行程（出張管理の画面と同じ形のタイムライン）の部品と、画面から作り直すスクリプト（build.py）。決まりは itinerary/README.md | c03-trip-plan |
 | dealview/ | freee の取引の表（freee の取引一覧に似せた表。ライト・ダーク・狭い画面に対応）の部品。決まりは dealview/README.md | c03-deal-view |
 | upkeep/ | upkeep の実施項目の表（実施状況・要否のピルつきの選べる表。inlinetable の部品を包む）。決まりは upkeep/README.md | c03-book-upkeep |
+| artifacts/ | artifacts の見直しの表（持ち主ごとに名前・GD控え・見立て・判断を並べ、まとめて送る）。決まりは artifacts/README.md | cl-artifacts |
 
 ---
 
@@ -23,7 +24,7 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 4. **色の意味はどの部品も同じにする**：緑＝実行・返すなど前へ進める、青＝入れる・アーカイブ・押せない（すでにその状態）・リンク、黄＝保留、赤＝削除・出す・入れない・支出。
 5. **両方の画面で同じ色にするもの**：保留の黄（押したときの地 #F2C200・アイコン #412402。text-warning は橙寄りで赤に見えるため）。足すときはここに書く。
 6. **部品の外側の地**：変数で描く部品は透明（チャットの地のまま）。写した色の部品は、ライトでは元の画面の地（freee なら白）、ダークでは透明にして細い枠線を付ける。
-7. 色の値の表の置き場所：[inlinetable](#inlinetable選べる表の見た目と共通の動き) の 1.・3.、[itinerary/README.md](itinerary/README.md) の 2.、[dealview/README.md](dealview/README.md) の 3.、[upkeep/README.md](upkeep/README.md) の 2.。
+7. 色の値の表の置き場所：[inlinetable](#inlinetable選べる表の見た目と共通の動き) の 1.・3.、[itinerary/README.md](itinerary/README.md) の 2.、[dealview/README.md](dealview/README.md) の 3.、[upkeep/README.md](upkeep/README.md) の 2.。artifacts の表は変数だけで描くので、色の値の表はない。
 
 ---
 

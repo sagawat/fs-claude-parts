@@ -1,0 +1,48 @@
+/* fs-claude-parts artifacts v261201a: artifacts の見直しの表（持ち主ごとに 名前・GD控え・見立て・判断 を並べ、判断を選んでまとめて送る）。cl-artifacts 10. の雛形から移した。色は CSS の変数で書くので、明るい画面・暗い画面とも自動で切り替わる。決まりは artifacts/README.md */
+function AV(o){
+var id=(typeof o.el==='string'?o.el.replace(/^#/,''):'')||'av',el=document.getElementById(id);
+if(!el){el=document.createElement('div');el.id=id;document.body.appendChild(el)}
+var P='#'+id;
+if(!document.getElementById('av-css-'+id)){var s=document.createElement('style');s.id='av-css-'+id;s.textContent=[
+P+' .sec{font-size:12px;font-weight:500;color:var(--text-secondary);margin:14px 0 2px}',
+P+' .av{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}',
+P+' .av th{font-size:11px;font-weight:400;color:var(--text-muted);text-align:left;padding:4px 6px;vertical-align:bottom;border-bottom:0.5px solid var(--border)}',
+P+' .av td{padding:6px;border-bottom:0.5px solid var(--border);vertical-align:top;line-height:1.45;overflow-wrap:anywhere}',
+P+' .av a{color:var(--text-accent);text-decoration:none}',
+P+' .memo{display:block;color:var(--text-secondary);font-size:11px;margin-top:1px}',
+P+' .gi+.gi{margin-top:6px}',
+P+' .r-ok{color:var(--text-success)}'+P+' .r-ng{color:var(--text-warning)}',
+P+' .b{display:inline-block;width:5.4em;text-align:center;font-size:12px;padding:2px 0;border-radius:var(--radius)}',
+P+' .s-keep{background:var(--bg-success);color:var(--text-success)}'+P+' .s-del{background:var(--bg-warning);color:var(--text-warning)}'+P+' .s-unk{background:var(--bg-neutral);color:var(--text-secondary)}',
+P+' .ib{display:inline-flex;gap:3px}',
+P+' .ib button{width:24px!important;height:24px!important;min-width:0!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0.5px solid var(--border);color:var(--text-muted);background:transparent;border-radius:6px}',
+P+' .ib button i{font-size:14px}',
+P+' .ib button.on{color:#fff!important}',
+P+' .ib button.on.k{background:var(--text-success)!important;border-color:var(--text-success)!important}',
+P+' .ib button.on.a{background:var(--text-warning)!important;border-color:var(--text-warning)!important}',
+P+' .ib button.on.d{background:var(--text-danger)!important;border-color:var(--text-danger)!important}',
+P+' .ib button.on.q{background:var(--text-accent)!important;border-color:var(--text-accent)!important}',
+P+' .foot{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--text-secondary)}',
+P+' .foot button{flex:none;width:auto;white-space:nowrap;height:26px;padding:0 10px;font-size:12px;display:inline-flex;align-items:center}',
+'@media (max-width:560px){'+P+' .av colgroup,'+P+' .av thead{display:none}'+P+' .av,'+P+' .av tbody{display:block}'+P+' .av tr{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;border-bottom:0.5px solid var(--border);padding:8px 0}'+P+' .av tr.sr{display:block;border:0;padding:0}'+P+' .av td{display:block;border:0;padding:0}'+P+' .av td.c1,'+P+' .av td.c2{grid-column:1/3}'+P+" .av td.c2::before{content:'控え';color:var(--text-muted);font-size:11px;margin-right:6px}"+P+' .av td.c3{align-self:center}'+P+' .av td.c4{justify-self:end}'+P+' .ib button{width:32px!important;height:28px!important}}'
+].join('\n');document.head.appendChild(s)}
+var A='https://claude.ai/artifact/',D=o.D||[];
+var RS={ok:'<span class="r-ok">控えらしい</span>',ng:'<span class="r-ng">版が違う</span>'};
+var L={k:'残す',a:'控えを残して削除',d:'控えなしで削除',q:'相談'},IC={k:'ti-pin',a:'ti-archive',d:'ti-trash',q:'ti-message-circle'},BC=['k','a','d','q'];
+var VS={'残す':'s-keep','消す候補':'s-del','不明':'s-unk'};
+var R=[];D.forEach(function(s){s.rows.forEach(function(r){R.push(r)})});
+var st=R.map(function(r){return r.k?'k':''});
+function kb(n){return (n/1000).toFixed(1)+'KB'}
+function render(){var h='<table class="av"><colgroup><col style="width:34%"><col style="width:40%"><col style="width:12%"><col style="width:14%"></colgroup><thead><tr><th>名前</th><th>GD控え</th><th>見立て</th><th>判断</th></tr></thead><tbody>';
+var i=0;D.forEach(function(sec){h+='<tr class="sr"><td colspan="4" style="border:0;padding:0"><div class="sec">'+sec.name+'</div></td></tr>';
+sec.rows.forEach(function(r){var a=r.a,am=[a[3],a[2]].filter(Boolean).join('・');
+var g=r.g&&r.g.length?r.g.map(function(x){return '<div class="gi"><a href="'+x[1]+'">'+x[0]+'</a><span class="memo">'+[x[2],kb(x[3]),x[4],RS[x[5]]||x[5]].filter(Boolean).join('・')+'</span></div>'}).join(''):'なし';
+h+='<tr><td class="c1"><a href="'+A+a[1]+'">'+a[0]+'</a><span class="memo">'+am+'</span></td><td class="c2">'+g+'</td><td class="c3"><span class="b '+(VS[r.v]||'s-unk')+'">'+r.v+'</span></td><td class="c4"><span class="ib">'+BC.map(function(c){return '<button class="'+c+(st[i]===c?' on':'')+'" data-i="'+i+'" data-c="'+c+'" title="'+L[c]+'" aria-label="'+L[c]+'"><i class="ti '+IC[c]+'" aria-hidden="true"></i></button>'}).join('')+'</span></td></tr>';i++})});
+function n(c){return st.filter(function(s){return s===c}).length}
+el.innerHTML=h+'</tbody></table><div class="foot"><span>残す '+n('k')+'・控えあり削除 '+n('a')+'・控えなし削除 '+n('d')+'・相談 '+n('q')+'・未選択 '+n('')+'</span><button data-send="1">まとめて送る ↗</button></div>'}
+el.addEventListener('click',function(e){var t=e.target.closest('[data-c],[data-send]');if(!t)return;
+if(t.dataset.send){var g={k:[],a:[],d:[],q:[],'':[]};st.forEach(function(s,i){g[s].push(R[i].a[0])});
+sendPrompt('artifacts の見直し（'+R.length+'件）：残す＝'+(g.k.join('、')||'なし')+'／控えを残して削除＝'+(g.a.join('、')||'なし')+'／控えなしで削除＝'+(g.d.join('、')||'なし')+'／相談＝'+(g.q.join('、')||'なし')+'／未選択＝'+(g[''].join('、')||'なし'));return}
+var i=+t.dataset.i,c=t.dataset.c;st[i]=st[i]===c?'':c;render()});
+render();
+}
