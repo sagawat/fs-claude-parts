@@ -2,11 +2,11 @@
 
 ファームサイドの freee 会計の取引を、freee の取引一覧の画面に似せた表でチャットに出す部品。登録・変更の前の確認の表、登録・変更のあとの一覧、書き方を聞くときの過去の取引に使う（どの場面で何を出すかはスキル c03-book-deal-view に従う）。
 
-今の版：`dealview/dv_v261130a.js`
+今の版：`dealview/dv_v261130b.js`
 
 ```html
 <div id="dv"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/dealview/dv_v261130a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/dealview/dv_v261130b.js"></script>
 <script>
 (function g(){if(typeof DV!=='function')return setTimeout(g,100);DV({mode:'after',deals:[...],transfers:[...]})})();
 </script>
@@ -26,6 +26,7 @@
 | `common` | 2行以上に共通する備考の後ろの部分。表の下に［共通］のチップを付けて1回だけ書く |
 | `foot` | `false` で表の下の件数・合計を出さない |
 | `theme` | `light`／`dark` で固定（見本を並べるときだけ。ふだんは省いて自動） |
+| `keepOrder` | `true` で取引を渡した順のまま出す（部品の並べ替えを切る。確認の表を処理の種類の順に並べるときなど） |
 
 取引（`deals` の1件）：
 
@@ -42,7 +43,7 @@
 口座振替（`transfers` の1件）：`date`・`from`・`to`・`amt`・`memo`・`desc`・`url`（`after`・`past` で金額のリンク。freee の口座振替の URL が分かるときだけ）。
 
 - `change` では、変える欄の値を `[旧, 新]` の配列で渡す（`amt`・`acct`・`tax`・`memo`・`partner`・`item`・`date`・`due`・`done`・`wallet`・`kind`、口座振替の `from`・`to`・`amt`）。旧は打ち消し線、新は矢印のあとに出る。合計は新の値で数える。
-- 取引は発生日の新しい順に部品が並べ替える。合計は収入・支出に分けて部品が数える。
+- 取引は発生日の新しい順に部品が並べ替える（`keepOrder:true` のときは渡した順のまま）。合計は収入・支出に分けて部品が数える。
 - 文字はすべて部品がエスケープする（HTML は渡せない）。
 
 ## 2. 見た目
