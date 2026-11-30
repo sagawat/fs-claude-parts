@@ -2,13 +2,13 @@
 
 upkeep（定常の記帳・処理）の実施項目を、実施状況と要否のピルつきの選べる表で出す部品。inlinetable の `IT` を包み、列・仕分けのボタン・ピル・暗い画面の見分けを決めて出す。どの項目を出すか・実施状況の読み方・仕分けを受けたあとは、各 upkeep のスキル（c03-book-upkeep の 1-2. など）に従う。共通の見た目と動き（仕分け・送る文・記憶）は inlinetable の決まり（リポジトリの README）のまま。
 
-今の版：`upkeep/ut_v261201a.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`upkeep/ut_v261201b.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
 
 ```html
 <h2 class="sr-only">（表の中身の1文）</h2>
 <div id="tk"></div>
 <script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261129d.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261201a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261201b.js"></script>
 <script>
 (function g(){if(typeof UT!=='function')return setTimeout(g,100);
 UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
@@ -36,7 +36,7 @@ UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
 
 ## 2. ピルの色
 
-暗い画面は、表示先の `--text-primary` の明るさで外枠に `.dk` を付けて切り替える（リポジトリの README の「共通：色とライト・ダーク」の 2.）。
+暗い画面は、表示先の `--text-primary` の明るさで外枠に `.dk` を付けて切り替える（リポジトリの README の「共通：色とライト・ダーク」の 2.）。色の値は、外枠の中に置いた要素で `var(--text-primary)` を解かせ、canvas で RGB にして見る（表示機能の色の形式によらない）。解けないときは `data-mode`、それもなければ `prefers-color-scheme` で見る。出したあと 0.6 秒・2 秒にもう一度見直す。見分けた結果は外枠の `data-ut-mode`（dark／light）に残る。
 
 | 状態 | 形 | ライト（字／地） | ダーク（字／地） |
 |---|---|---|---|
