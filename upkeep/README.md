@@ -2,13 +2,13 @@
 
 upkeep（定常の記帳・処理）の実施項目を、実施状況と要否のピルつきの選べる表で出す部品。inlinetable の `IT` を包み、列・仕分けのボタン・ピル・暗い画面の見分けを決めて出す。どの項目を出すか・実施状況の読み方・仕分けを受けたあとは、各 upkeep のスキル（c03-book-upkeep の 1-2. など）に従う。共通の見た目と動き（仕分け・送る文・記憶）は inlinetable の決まり（リポジトリの README）のまま。
 
-今の版：`upkeep/ut_v261201b.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`upkeep/ut_v261208a.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
 
 ```html
 <h2 class="sr-only">（表の中身の1文）</h2>
 <div id="tk"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261129d.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261201b.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261208a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261208a.js"></script>
 <script>
 (function g(){if(typeof UT!=='function')return setTimeout(g,100);
 UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
@@ -27,6 +27,7 @@ UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
 | `el` | 描く先の id（省くと `tk`）。1つの返答に表を2つ出すときは分ける |
 | `btns` | 仕分けのボタン（省くと 実行・保留・省略） |
 | `theme` | `light`／`dark` で固定（見本を並べるときだけ。ふだんは省いて自動） |
+| `memo` | 申し送り・メモの欄（inlinetable の 6-4.）。it_v261208a と読み込むと既定で出る。消すときは `false`（v261208a から） |
 | そのほか | `item`・`unsel`・`extra`・`prep`・`lock` など、`IT` の設定の項目はそのまま渡る（inlinetable の 11.） |
 
 - 要否は `必須`（枠つき）と `確認`（字だけ）。

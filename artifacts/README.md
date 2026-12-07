@@ -2,12 +2,12 @@
 
 artifacts の見直し（cl-upkeep の固定タスク R8 など）で、持ち主ごとに 名前・GD控え・見立て・判断 を並べ、判断を選んでまとめて送る表の部品。何を載せるか（一覧の取り方・控えの探し方・照合・見立て）と、送られた判断を受けたあとは、スキル cl-artifacts に従う。
 
-今の版：`artifacts/av_v261201b.js`
+今の版：`artifacts/av_v261208a.js`
 
 ```html
 <h2 class="sr-only">artifacts の見直しの表。持ち主ごとに、名前・GD控え・見立て・判断を並べ、判断を選んでまとめて送る。</h2>
 <div id="av"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261201b.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261208a.js"></script>
 <script>
 (function g(){if(typeof AV!=='function')return setTimeout(g,100);
 AV({D:[
@@ -25,6 +25,8 @@ AV({D:[
 |---|---|
 | `D` | 段（持ち主）の並び `{name, rows}` |
 | `el` | 描く先の id（省くと `av`） |
+| `memo` | 申し送り・メモの欄（選べる表と同じ。リポジトリの README の 6-4.）。既定で出し、`false` で出さない。文を渡すと欄の薄い字。チェックの列がないので、メモはいつも全体へのメモとして、送る文の2行目に「メモ（全体）：…」と付く（v261208a から） |
+| `key` | 欄の書きかけを置くブラウザの記憶の名前（後ろに `_memo`。省くと `av_memo`）。送ったら空にする |
 
 `rows` の1行：
 
