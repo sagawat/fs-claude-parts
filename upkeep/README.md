@@ -7,7 +7,7 @@ upkeep（定常の記帳・処理）の実施項目を、実施状況と要否�
 ```html
 <h2 class="sr-only">（表の中身の1文）</h2>
 <div id="tk"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261208b.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261208f.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261208a.js"></script>
 <script>
 (function g(){if(typeof UT!=='function')return setTimeout(g,100);
