@@ -10,7 +10,7 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 | itinerary/ | 出張計画の行程（出張管理の画面と同じ形のタイムライン）の部品と、画面から作り直すスクリプト（build.py）。決まりは itinerary/README.md | c03-trip-plan |
 | dealview/ | freee の取引の表（freee の取引一覧に似せた表。ライト・ダーク・狭い画面に対応）の部品。決まりは dealview/README.md | c03-deal-view |
 | upkeep/ | upkeep の実施項目の表（実施状況・要否の札つきの選べる表。inlinetable の部品を包む）。決まりは upkeep/README.md | c03-book-upkeep |
-| artifacts/ | artifacts の見直しの表（持ち主ごとに名前・GD控え・見立て・判断を並べ、まとめて送る）。決まりは artifacts/README.md | cl-artifacts |
+| artifacts/ | artifacts の見直しの表（アーティファクト一覧。持ち主ごとに名前・GD控えを並べ、まとめて送る。inlinetable の部品を包む）。決まりは artifacts/README.md | cl-artifacts |
 
 ---
 
