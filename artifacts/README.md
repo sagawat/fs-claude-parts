@@ -2,13 +2,13 @@
 
 artifacts の見直し（global-upkeep のアーティファクトの整理など）で、持ち主ごとに 名前・GD控え を並べ、行ごとに仕分けを選んでまとめて送る表（アーティファクト一覧）の部品。何を載せるか（一覧の取り方・控えの探し方・照合・見立て）と、送られた判断を受けたあとは、スキル cl-artifacts に従う。
 
-今の版：`artifacts/av_v261209a.js`（共通部品 inlinetable の `IT` を包む。inlinetable の部品と一緒に読み込み、版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`artifacts/av_v261209b.js`（共通部品 inlinetable の `IT` を包む。inlinetable の部品と一緒に読み込み、版は cl-inlinetable 0. の読み込みの1行に合わせる）
 
 ```html
 <h2 class="sr-only">アーティファクト一覧。持ち主ごとに、名前・GD控えを並べ、行ごとに 残す・控えを残して削除・控えなしで削除・相談 を選んでまとめて送る。</h2>
 <div id="av"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261209b.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261209a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261209c.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261209b.js"></script>
 <script>
 (function g(){if(typeof IT!=='function'||typeof AV!=='function')return setTimeout(g,100);
 AV({key:'〈スレッド名〉_av1',D:[
@@ -45,7 +45,7 @@ AV({key:'〈スレッド名〉_av1',D:[
 選べる表の統一の型（リポジトリの README の inlinetable 0.）に合わせる（v261209a から。2026-12-09 に佐川さんが見本で決めた）。共通の見た目と動き（仕分けのボタン・凡例・チェックとまとめての仕分け・申し送り・メモの欄・送る文・記憶）は inlinetable の決まりのまま。
 
 - 列は チェック 18・番号 30・仕分け 105・名前 1fr・GD控え 255（px）。行の中は上端でそろえる。番号は部品が上から A1・A2…と振る。段は持ち主ごと。
-- 名前は artifacts のページへのリンク（ふつうの字の色）で、2行目に薄い字（11px）でメモと最終更新。GD控えは右端の薄い字で、控えごとにファイル名（リンク）と、2行目に種別・サイズ（KB。1,000 で割って小数1桁）・最終更新・照合の結果（控えらしい＝緑、版が違う＝黄）。控えがなければ「なし」。
+- 名前は artifacts のページへのリンク（ふつうの字の色に下線。リンクの形は inlinetable の 1.）で、2行目に薄い字（11px）でメモと最終更新。GD控えは右端の薄い字で、控えごとにファイル名（リンク）と、2行目に種別・サイズ（KB。1,000 で割って小数1桁）・最終更新・照合の結果（控えらしい＝緑、版が違う＝黄）。控えがなければ「なし」。
 - 仕分けのボタン：残す（ピン・緑）・控えを残して削除（箱・黄）・控えなしで削除（ごみ箱・赤）・相談（吹き出し・青）。件数の段では「控えあり削除」「控えなし削除」と短くする。
 - Claude の見立ては、まだ押していない行のボタンの淡い色で示す（見立ての札の列は置かない）：残す→残す、消す候補→GD の控えに照合 ok があれば「控えなしで削除」、なければ（控えなし・版が違う）「控えを残して削除」、不明→「相談」（`unk`）。artifacts 台帳で残すと決めた行（`k`）は、初めから残すを選ぶ。
 - 送る文は「アーティファクト一覧の仕分け（KEY｜N件）：残す＝A1 名前、…／控えを残して削除＝…／控えなしで削除＝…／相談＝…／未選択＝…」（v261208a までの「artifacts の見直し（N件）：…」から変わった）。
