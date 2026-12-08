@@ -1,18 +1,18 @@
 # upkeep：実施項目の表
 
-upkeep（定常の記帳・処理）の実施項目を、実施状況と要否のピルつきの選べる表で出す部品。inlinetable の `IT` を包み、列・仕分けのボタン・ピル・暗い画面の見分けを決めて出す。どの項目を出すか・実施状況の読み方・仕分けを受けたあとは、各 upkeep のスキル（c03-book-upkeep の 1-2. など）に従う。共通の見た目と動き（仕分け・送る文・記憶）は inlinetable の決まり（リポジトリの README）のまま。
+upkeep（定常の記帳・処理）の実施項目を、実施状況と要否の札つきの選べる表で出す部品。inlinetable の `IT` を包み、列・仕分けのボタン・札・暗い画面の見分けを決めて出す。どの項目を出すか・実施状況の読み方・仕分けを受けたあとは、各 upkeep のスキル（c03-book-upkeep の 1-2. など）に従う。共通の見た目と動き（仕分け・送る文・記憶）は inlinetable の決まり（リポジトリの README）のまま。
 
-今の版：`upkeep/ut_v261208a.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`upkeep/ut_v261209a.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
 
 ```html
 <h2 class="sr-only">（表の中身の1文）</h2>
 <div id="tk"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261208f.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261208a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261209a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261209a.js"></script>
 <script>
 (function g(){if(typeof UT!=='function')return setTimeout(g,100);
 UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
-{id:'p',name:'P 共通｜準備',rows:[['P1','全口座の同期','必須','仕掛 11/28','freeeの全口座を同期する']]}]})})();
+{id:'p',name:'P 共通｜準備',rows:[['P1','全口座の同期','必須','仕掛 12/8','freeeの全口座を同期する','_Work','w_会計管理_8','11/28','https://claude.ai/chat/…']]}]})})();
 </script>
 ```
 
@@ -23,21 +23,26 @@ UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
 | 項目 | 中身 |
 |---|---|
 | `key`・`title` | `IT` と同じ（記憶の KEY と表の題） |
-| `secs` | 段の並び `{id, name, rows}`。`rows` の1行は `[番号, 項目, 要否, 実施状況, 説明]` |
+| `secs` | 段の並び `{id, name, rows}`。`rows` の1行は `[番号, 項目, 要否, 実施状況, 説明, プロジェクト, スレッド, 前回の実施日, スレッドの URL]`（後ろの4つは v261209a から。省いてよい） |
 | `el` | 描く先の id（省くと `tk`）。1つの返答に表を2つ出すときは分ける |
 | `btns` | 仕分けのボタン（省くと 実行・保留・省略） |
 | `theme` | `light`／`dark` で固定（見本を並べるときだけ。ふだんは省いて自動） |
 | `memo` | 申し送り・メモの欄（inlinetable の 6-4.）。it_v261208a と読み込むと既定で出る。消すときは `false`（v261208a から） |
+| `sub` | 行の下の段の右端に足す HTML（部品の 要否・札・実施日 の後ろに付く） |
 | そのほか | `item`・`unsel`・`extra`・`prep`・`lock` など、`IT` の設定の項目はそのまま渡る（inlinetable の 11.） |
 
 - 要否は `必須`（枠つき）と `確認`（字だけ）。
-- 実施状況は `済 11/28`・`仕掛 11/25`・`保留 11/26`・`省略 11/26`・`未` の形（状態と M/D を半角の空白で区切る）。
-- 列はチェック／番号／仕分け／実施状況／要否／項目／説明。済と省略の行は項目の字を薄くする。済でも仕分けのボタンは押せる。
-- 行の各要素の名前は `no`・`t`・`fd`・`js`・`m`（部品が決める。inlinetable の 11. の使えない名前は使っていない）。
+- 実施状況は `済 11/28`・`仕掛 11/25`・`保留 11/26`・`省略 11/26`・`未` の形（状態と M/D を半角の空白で区切る）。札には状態だけを出し、日付は出さない（v261209a から）。
+- 列は チェック 18・番号 34・仕分け 86・実施状況 44・項目 1fr・説明 255（px）。見出しは「実施状況」。実施状況は要否と同じ形の札（幅 3.4em・角 4px）。済と省略の行は項目の字を薄くする。済でも仕分けのボタンは押せる（v261209a から。v261208a までは 18・34・86・96・40・1fr・300 で、要否の列があった）。
+- 行の下の段は、左端（実施状況の札の真下。44px の箱）に要否の札、その右に「↪ プロジェクト › スレッド」の札（inlinetable の 6-2.。URL があれば押せる）、続けて「M/D に実施」（前回の実施日）を置く（2026-12-09 に佐川さんが見本で決めた）。
+- 狭い画面（560px 以下）は、1段目に チェック・番号・実施状況・仕分け、2段目に項目、3段目に説明、行の下は左に寄せる。
+- 行の各要素の名前は `no`・`t`・`fd`・`js`・`m`・`pj`・`th`・`lp`・`ur`（部品が決める。inlinetable の 11. の使えない名前は使っていない）。
 
-## 2. ピルの色
+## 2. 札の色
 
 暗い画面は、表示先の `--text-primary` の明るさで外枠に `.dk` を付けて切り替える（リポジトリの README の「共通：色とライト・ダーク」の 2.）。色の値は、外枠の中に置いた要素で `var(--text-primary)` を解かせ、canvas で RGB にして見る（表示機能の色の形式によらない）。解けないときは `data-mode`、それもなければ `prefers-color-scheme` で見る。出したあと 0.6 秒・2 秒にもう一度見直す。見分けた結果は外枠の `data-ut-mode`（dark／light）に残る。
+
+札の形は幅 3.4em・角 4px（v261209a から。それまでは幅 48px・角 999px のピル）。
 
 | 状態 | 形 | ライト（字／地） | ダーク（字／地） |
 |---|---|---|---|
