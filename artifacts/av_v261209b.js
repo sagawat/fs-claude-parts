@@ -7,7 +7,7 @@ var P='div#'+id;
 if(!document.getElementById('av-css-'+id)){var s=document.createElement('style');s.id='av-css-'+id;s.textContent=
 P+' .rw,'+P+' .hd{grid-template-columns:18px 30px 105px minmax(0,1fr) 255px;grid-template-areas:"c n s t m";align-items:start}\n'+
 P+' .c-c{padding-top:5px}'+P+' .c-n{line-height:24px}\n'+
-P+' .c-t{line-height:1.4;overflow-wrap:anywhere}'\n'+
+P+' .c-t{line-height:1.4;overflow-wrap:anywhere}\n'+
 P+' .s2{display:block;font-size:11px;color:var(--text-secondary);margin-top:1px}\n'+
 P+' .c-m{font-size:12px;line-height:1.4;color:var(--text-secondary);overflow-wrap:anywhere}'+P+' .gi+.gi{margin-top:6px}\n'+
 P+' .r-ok{color:var(--text-success)}'+P+' .r-ng{color:var(--text-warning)}\n'+

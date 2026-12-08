@@ -2,13 +2,13 @@
 
 artifacts の見直し（global-upkeep のアーティファクトの整理など）で、持ち主ごとに 名前・GD控え を並べ、行ごとに仕分けを選んでまとめて送る表（アーティファクト一覧）の部品。何を載せるか（一覧の取り方・控えの探し方・照合・見立て）と、送られた判断を受けたあとは、スキル cl-artifacts に従う。
 
-今の版：`artifacts/av_v261209b.js`（共通部品 inlinetable の `IT` を包む。inlinetable の部品と一緒に読み込み、版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`artifacts/av_v261209c.js`（共通部品 inlinetable の `IT` を包む。inlinetable の部品と一緒に読み込み、版は cl-inlinetable 0. の読み込みの1行に合わせる）
 
 ```html
 <h2 class="sr-only">アーティファクト一覧。持ち主ごとに、名前・GD控えを並べ、行ごとに 残す・控えを残して削除・控えなしで削除・相談 を選んでまとめて送る。</h2>
 <div id="av"></div>
 <script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261209c.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261209b.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261209c.js"></script>
 <script>
 (function g(){if(typeof IT!=='function'||typeof AV!=='function')return setTimeout(g,100);
 AV({key:'〈スレッド名〉_av1',D:[
@@ -53,7 +53,7 @@ AV({key:'〈スレッド名〉_av1',D:[
 
 ## 3. 部品の直し方
 
-- 版の経緯：v261201a は cl-artifacts 10. の雛形をそのまま移したもの。v261201b で送る所を選べる表の形にそろえ、v261208a でメモの欄を足した。v261209a で共通部品 IT を包む形に作り直した（それまでは表を自前で描いていた）。
+- 版の経緯：v261201a は cl-artifacts 10. の雛形をそのまま移したもの。v261201b で送る所を選べる表の形にそろえ、v261208a でメモの欄を足した。v261209a で共通部品 IT を包む形に作り直した（それまでは表を自前で描いていた）。v261209b でリンクの形を IT に任せたが、上げた版に書き損じがあり（読み込むと止まる）、v261209c で直した（v261209b は使わない）。
 
 
 inlinetable の 12. と同じ（新しい版の名前 `av_vYYMMDDa.js` で上げ、古い版は消さない。上げたら、この README の「今の版」と、cl-artifacts 10. の読み込みの1行を直す）。使うスキル：cl-artifacts（10.）。
