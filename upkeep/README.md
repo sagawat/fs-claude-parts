@@ -1,28 +1,28 @@
-# upkeep：実施項目の表
+# upkeep：実施項目一覧（略号 up）
 
 upkeep（定常の記帳・処理）の実施項目を、実施状況と要否の札つきの選べる表で出す部品。inlinetable の `IT` を包み、列・仕分けのボタン・札・暗い画面の見分けを決めて出す。どの項目を出すか・実施状況の読み方・仕分けを受けたあとは、各 upkeep のスキル（c03-book-upkeep の 1-2. など）に従う。共通の見た目と動き（仕分け・送る文・記憶）は inlinetable の決まり（リポジトリの README）のまま。
 
-今の版：`upkeep/ut_v261209a.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`upkeep/up_v261209a.js`（inlinetable の部品と一緒に読み込む。inlinetable の版は cl-inlinetable 0. の読み込みの1行に合わせる）。表の略号を up に改め、関数は `UP`（前の `UT` も同じものとして残すので、ut_ の雛形の呼び方でも動く）。KEY の既定は `up`、題の既定は「実施項目一覧」。題は「実施項目一覧（N月 月末処理）」「実施項目一覧（随時処理）」の形で渡す。旧版 ut_ は消さない（前のスレッドの表が読み込んでいるため）
 
 ```html
 <h2 class="sr-only">（表の中身の1文）</h2>
 <div id="tk"></div>
 <script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261209c.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/ut_v261209a.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/upkeep/up_v261209a.js"></script>
 <script>
-(function g(){if(typeof UT!=='function')return setTimeout(g,100);
-UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
+(function g(){if(typeof UP!=='function')return setTimeout(g,100);
+UP({key:'w_book-upkeep_N_up1',title:'実施項目一覧（N月 月末処理）',secs:[
 {id:'p',name:'P 共通｜準備',rows:[['P1','全口座の同期','必須','仕掛 12/8','freeeの全口座を同期する','_Work','w_会計管理_8','11/28','https://claude.ai/chat/…']]}]})})();
 </script>
 ```
 
 ## 1. 渡すもの
 
-`UT(o)`。`o` の項目：
+`UP(o)`（`UT(o)` でも同じ）。`o` の項目：
 
 | 項目 | 中身 |
 |---|---|
-| `key`・`title` | `IT` と同じ（記憶の KEY と表の題） |
+| `key`・`title` | `IT` と同じ（記憶の KEY と表の題）。省くと `up`・「実施項目一覧」 |
 | `secs` | 段の並び `{id, name, rows}`。`rows` の1行は `[番号, 項目, 要否, 実施状況, 説明, プロジェクト, スレッド, 前回の実施日, スレッドの URL]`（後ろの4つは v261209a から。省いてよい） |
 | `el` | 描く先の id（省くと `tk`）。1つの返答に表を2つ出すときは分ける |
 | `btns` | 仕分けのボタン（省くと 実行・保留・省略） |
@@ -53,4 +53,4 @@ UT({key:'u_book-upkeep_N_ul1',title:'月末処理（N月分）',secs:[
 
 ## 3. 部品の直し方
 
-inlinetable の 12. と同じ（新しい版の名前 `ut_vYYMMDDa.js` で上げ、古い版は消さない。上げたら、この README の「今の版」と、使うスキルの読み込みの1行を直す）。使うスキル：c03-book-upkeep（1-2.）。
+inlinetable の 12. と同じ（新しい版の名前 `up_vYYMMDDa.js` で上げ（up_v261209a からこの頭。ut_ は旧版）、古い版は消さない。上げたら、この README の「今の版」と、使うスキルの読み込みの1行を直す）。使うスキル：c03-book-upkeep（1-2.）。

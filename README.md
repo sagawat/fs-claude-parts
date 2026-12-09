@@ -9,8 +9,9 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 | style-spreadsheet/ | Google スプレッドシートの書式の型の決まり（README）と、型を塗る GAS（paint.js） | cl-style-spreadsheet |
 | itinerary/ | 出張計画の行程（出張管理の画面と同じ形のタイムライン）の部品と、画面から作り直すスクリプト（build.py）。決まりは itinerary/README.md | c03-trip-plan |
 | dealview/ | freee の取引の表（freee の取引一覧に似せた表。ライト・ダーク・狭い画面に対応）の部品。決まりは dealview/README.md | c03-deal-view |
-| upkeep/ | upkeep の実施項目の表（実施状況・要否の札つきの選べる表。inlinetable の部品を包む）。決まりは upkeep/README.md | c03-book-upkeep |
-| artifacts/ | artifacts の見直しの表（アーティファクト一覧。持ち主ごとに名前・GD控えを並べ、まとめて送る。inlinetable の部品を包む）。決まりは artifacts/README.md | cl-artifacts |
+| upkeep/ | upkeep の実施項目の表（実施項目一覧。略号 up。実施状況・要否の札つきの選べる表。inlinetable の部品を包む）。決まりは upkeep/README.md | c03-book-upkeep |
+| artifacts/ | artifacts の見直しの表（アーティファクト一覧。略号 af。持ち主ごとに名前・GD控えを並べ、まとめて送る。inlinetable の部品を包む）。決まりは artifacts/README.md | cl-artifacts |
+| hp/ | 合図のボタン（略号 hp。文末の dd・cd・nx と、合図 hp のレギュラー・サブ。押すとその合図だけを送る）。決まりは hp/README.md | cl-inlinetable-sign |
 
 ---
 
@@ -30,7 +31,7 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
 
 # inlinetable：選べる表の見た目と共通の動き
 
-選べる表（タスク一覧・工程一覧・メール一覧・スレッド一覧など）の、どの表でも同じ見た目と動きの決まり。表ごとの中身（集め方・段・列・ボタン・送る文・受けたあと）と、表を出す手順はスキル cl-inlinetable に従う。共通の決まりを変えるときは、部品とこの README を直す（「部品の直し方」）。ほかの表の見た目に合わせるときは、この README や部品の CSS から推し量らず、実物（正本の表を出したスレッド・アーティファクト・元の配色）を見に行く。
+選べる表（タスク一覧・メール一覧・LINE 一覧・実施項目一覧・アーティファクト一覧など）の、どの表でも同じ見た目と動きの決まり。表ごとの中身（集め方・段・列・ボタン・送る文・受けたあと）と、表を出す手順はスキル cl-inlinetable に従う。共通の決まりを変えるときは、部品とこの README を直す（「部品の直し方」）。ほかの表の見た目に合わせるときは、この README や部品の CSS から推し量らず、実物（正本の表を出したスレッド・アーティファクト・元の配色）を見に行く。
 
 今の版：`inlinetable/it_v261209c.js`
 
@@ -55,6 +56,17 @@ Claude が使う共通の部品と型を置くリポジトリ（チャットの�
    - 狭い画面（560px 以下）は、1段目に チェック・番号・日時（1行）・承認と修正依頼・仕分け、2段目に相手・件名、3段目にコメント、行の下は縦に積む（要約を寄せる動きは止まる）。
    - 列の並び・幅・上端そろえ・日時の段は表ごとの CSS（スキルの雛形）に置き、部品には入れない。
    - ボタンは 返信・保留・アーカイブ（LINE は非表示）・削除（LINE は閲覧）。LINE のラベルは Gmail のラベルの名前と色を使う（付けたラベルの置き場所は line-upkeep と決める〈仮〉）。
+8. 表の呼び名と略号（2026-12-09 に佐川さんが決めた）：1つの表に2字の略号を1つ決め、KEY（`<スレッド名>_<略号><回>`。9.）・部品のファイル名の頭・（あれば）合図に同じ字を使う。部品の頭を変えるときは新しい版から付け、旧版は残す。工程一覧は外した（どの案件も使っていない）。
+
+   | 略号 | 表の呼び名（題） | 合図 | 部品 | 使うスキル |
+   |---|---|---|---|---|
+   | tt | タスク一覧 | tt・mn（mn は固定タスクの段だけ） | it_（inlinetable） | cl-inlinetable |
+   | ml | メール一覧 | ml | it_ | cl-inlinetable-mail |
+   | ln | LINE 一覧 | ln | it_ | cl-inlinetable-line |
+   | up | 実施項目一覧（N月 月末処理）・実施項目一覧（随時処理） | up（mn・tt でも出る） | up_（upkeep。旧 ut_） | c03-book-upkeep |
+   | af | アーティファクト一覧 | なし | af_（artifacts。旧 av_） | cl-artifacts |
+   | hp | 合図のボタン（文末のボタン・合図 hp） | hp | hp_ | cl-inlinetable-sign |
+   | dv | freee の取引の表（選べる表ではないので KEY は持たない） | なし | dv_（dealview） | c03-book-deal-view |
 
 ## 1. 字と色
 

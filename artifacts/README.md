@@ -1,17 +1,17 @@
-# artifacts：artifacts の見直しの表
+# artifacts：アーティファクト一覧（略号 af）
 
 artifacts の見直し（global-upkeep のアーティファクトの整理など）で、持ち主ごとに 名前・GD控え を並べ、行ごとに仕分けを選んでまとめて送る表（アーティファクト一覧）の部品。何を載せるか（一覧の取り方・控えの探し方・照合・見立て）と、送られた判断を受けたあとは、スキル cl-artifacts に従う。
 
-今の版：`artifacts/av_v261209c.js`（共通部品 inlinetable の `IT` を包む。inlinetable の部品と一緒に読み込み、版は cl-inlinetable 0. の読み込みの1行に合わせる）
+今の版：`artifacts/af_v261209a.js`（共通部品 inlinetable の `IT` を包む。inlinetable の部品と一緒に読み込み、版は cl-inlinetable 0. の読み込みの1行に合わせる）。表の略号を af に改め、関数は `AF`（前の `AV` も同じものとして残す）。KEY・外枠の id の既定は `af`、題の既定は「アーティファクト一覧」。中身は av_v261209c と同じで、旧版 av_ は消さない
 
 ```html
 <h2 class="sr-only">アーティファクト一覧。持ち主ごとに、名前・GD控えを並べ、行ごとに 残す・控えを残して削除・控えなしで削除・相談 を選んでまとめて送る。</h2>
-<div id="av"></div>
+<div id="af"></div>
 <script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/inlinetable/it_v261209c.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/av_v261209c.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/artifacts/af_v261209a.js"></script>
 <script>
-(function g(){if(typeof IT!=='function'||typeof AV!=='function')return setTimeout(g,100);
-AV({key:'〈スレッド名〉_av1',D:[
+(function g(){if(typeof IT!=='function'||typeof AF!=='function')return setTimeout(g,100);
+AF({key:'〈スレッド名〉_af1',D:[
 {name:'〈持ち主〉',rows:[
 {a:['〈名前〉','〈ID〉','11-05 09:42','〈メモ〉'],g:[['〈ファイル名〉','〈リンク〉','md',94759,'11-05 09:46','ok']],v:'消す候補'},
 {a:['〈名前〉','〈ID〉','10-10 00:34',''],g:[],v:'残す',k:1}]}]})})();
@@ -20,13 +20,13 @@ AV({key:'〈スレッド名〉_av1',D:[
 
 ## 1. 渡すもの
 
-`AV(o)`。`o` の項目：
+`AF(o)`（`AV(o)` でも同じ）。`o` の項目：
 
 | 項目 | 中身 |
 |---|---|
 | `D` | 段（持ち主）の並び `{name, rows}` |
-| `el` | 描く先の id（省くと `av`） |
-| `key` | 記憶の KEY（inlinetable の 9.）。`<スレッド名>_av<回>`。省くと `av` |
+| `el` | 描く先の id（省くと `af`） |
+| `key` | 記憶の KEY（inlinetable の 9.）。`<スレッド名>_af<回>`。省くと `af` |
 | `title` | 表の題（省くと「アーティファクト一覧」〈仮。呼び名は T26 で見直す〉） |
 | `unk` | 見立て「不明」の行に付ける淡い色のボタン（既定 `'q'`＝相談。`''` で付けない） |
 | そのほか | `memo`・`unsel`・`extra`・`lock` など、`IT` の設定の項目はそのまま渡る（inlinetable の 11.） |
@@ -56,4 +56,4 @@ AV({key:'〈スレッド名〉_av1',D:[
 - 版の経緯：v261201a は cl-artifacts 10. の雛形をそのまま移したもの。v261201b で送る所を選べる表の形にそろえ、v261208a でメモの欄を足した。v261209a で共通部品 IT を包む形に作り直した（それまでは表を自前で描いていた）。v261209b でリンクの形を IT に任せたが、上げた版に書き損じがあり（読み込むと止まる）、v261209c で直した（v261209b は使わない）。
 
 
-inlinetable の 12. と同じ（新しい版の名前 `av_vYYMMDDa.js` で上げ、古い版は消さない。上げたら、この README の「今の版」と、cl-artifacts 10. の読み込みの1行を直す）。使うスキル：cl-artifacts（10.）。
+inlinetable の 12. と同じ（新しい版の名前 `af_vYYMMDDa.js` で上げ（af_v261209a からこの頭。av_ は旧版）、古い版は消さない。上げたら、この README の「今の版」と、cl-artifacts 10. の読み込みの1行を直す）。使うスキル：cl-artifacts（10.）。
