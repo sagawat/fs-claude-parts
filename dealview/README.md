@@ -2,11 +2,11 @@
 
 ファームサイドの freee 会計の取引を、freee の取引一覧の画面に似せた表でチャットに出す部品。登録・変更の前の確認の表、登録・変更のあとの一覧、書き方を聞くときの過去の取引に使う（どの場面で何を出すかはスキル c03-book-deal-view に従う）。
 
-今の版：`dealview/dv_v261130b.js`
+今の版：`dealview/dv_v261215a.js`
 
 ```html
 <div id="dv"></div>
-<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/dealview/dv_v261130b.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/sagawat/fs-claude-parts@main/dealview/dv_v261215a.js"></script>
 <script>
 (function g(){if(typeof DV!=='function')return setTimeout(g,100);DV({mode:'after',deals:[...],transfers:[...]})})();
 </script>
@@ -37,10 +37,11 @@
 | `date`・`due` | 発生日・期日（`YYYY-MM-DD`）。期日は発生日と違うときだけ印の下に出る |
 | `done` | `true`＝決済済み（✓）／`false`＝未決済（時計） |
 | `wallet` | 決済口座（未決済なら省く。「—」になる） |
-| `desc` | 明細の取引内容（カードの印の行で、1行目の明細の下に出る） |
+| `desc` | 口座の明細の取引内容（freee の値。カードの印の行で、1行目の明細の下に出る）。明細のない取引では渡さない |
+| `cnote` | Claude のメモ（証憑の要約・消込先など、freee に入らない文）。ふきだしの印と薄いグレーの背景で、`desc` の下に出る。freee の値（科目・品目・取引先・タグ・備考・額・`desc`）には入れない |
 | `lines` | 明細の配列：`acct` 勘定科目・`amt` 金額・`tax` 税区分・`partner` 取引先・`item` 品目・`tags` メモタグの配列・`rmTags` 外すメモタグ（`change` で打ち消し線）・`memo` 備考・`common:true`（備考の後ろに［共通］） |
 
-口座振替（`transfers` の1件）：`date`・`from`・`to`・`amt`・`memo`・`desc`・`url`（`after`・`past` で金額のリンク。freee の口座振替の URL が分かるときだけ）。
+口座振替（`transfers` の1件）：`date`・`from`・`to`・`amt`・`memo`・`desc`・`cnote`・`url`（`after`・`past` で金額のリンク。freee の口座振替の URL が分かるときだけ）。
 
 - `change` では、変える欄の値を `[旧, 新]` の配列で渡す（`amt`・`acct`・`tax`・`memo`・`partner`・`item`・`date`・`due`・`done`・`wallet`・`kind`、口座振替の `from`・`to`・`amt`）。旧は打ち消し線、新は矢印のあとに出る。合計は新の値で数える。
 - 取引は発生日の新しい順に部品が並べ替える（`keepOrder:true` のときは渡した順のまま）。合計は収入・支出に分けて部品が数える。
@@ -69,6 +70,7 @@
 | 補足（日付・税区分・備考・口座・印） | #6E6B6B | #A6A3A3 |
 | 区切りの線 | #E6E6E6 | #3A3A3A |
 | 打ち消した旧の値 | #9A9797 | #7A7777 |
+| Claude のメモの背景（字は補足の色） | #F2F2F2 | #2C2C2C |
 
 ## 4. 部品の直し方
 
