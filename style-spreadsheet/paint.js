@@ -1,5 +1,5 @@
 /**
- * paint.js：style-spreadsheet の型「標準」を塗る・点検する GAS
+ * paint.js：style-spreadsheet の型「標準スタイル」を塗る・点検する GAS
  * 決まりの正本：github.com/sagawat/fs-claude-parts の style-spreadsheet/README.md（4-2. に使い方）
  * 置き方：受け口のスプレッドシートに付け、シート「ログ_リクエスト」（7列：番号・状態・種類・設計図・結果・受けた・済んだ。列の見出しは4行目）を置く。
  *         setupTrigger を一度実行して、1分ごとのトリガー（poll）を付ける。
