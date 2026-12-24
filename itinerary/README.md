@@ -14,8 +14,8 @@
 
 ## 1. 渡すもの
 
-- `ITIN(p, opt)`。`p` は db の plans と同じ形で、使うのは `schedule`（行程の項目）・`days`（日ごとの `sub`）・`conditions`（条件の札の中身）だけ。ほかの欄は渡さなくてよい。
-- `schedule` の項目は `type` で分かれる：`stop`（地点。`arr`・`dep`・`pass`・`place`・`map`）／`leg`（移動。`mode`・`dur`・`lines`）／`box`（枠。`box`・`title`・`lines`）／`wait`（待ち。`text`）。どの項目も `date` を持ち、`tentative`（〈仮〉の札）・`cond`（条件の札）・`rsv`（予約の番号）を付けられる。項目の決まりは db の項目案の 2-6。
+- `ITIN(p, opt)`。`p` は db の plans と同じ形で、使うのは `schedule`（行程の項目）・`days`（日ごとの `sub`）・`conditions`（条件のマークの中身）だけ。ほかの欄は渡さなくてよい。
+- `schedule` の項目は `type` で分かれる：`stop`（地点。`arr`・`dep`・`pass`・`place`・`map`）／`leg`（移動。`mode`・`dur`・`lines`）／`box`（枠。`box`・`title`・`lines`）／`wait`（待ち。`text`）。どの項目も `date` を持ち、`tentative`（〈仮〉のマーク）・`cond`（条件のマーク）・`rsv`（予約の番号）を付けられる。項目の決まりは db の項目案の 2-6。
 - `opt.el`：描く先（省くと `#it`）。`opt.dates`：出す日の配列（省くと全部）。
 
 ## 2. 見た目
